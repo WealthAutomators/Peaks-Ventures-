@@ -8,13 +8,13 @@ export const heroSlides: HeroSlide[] = [
   {
     id: "1",
     image: "/hero/hero-1.jpg",
-    headline: "Everything Your Home Needs, All in One Place.",
+    headline: "Out beyond the everyday.",
     description:
-      "Shop electronics, home essentials, toys, beauty products, kitchen accessories and more at prices you'll love.",
-    ctaText: "Shop Collection",
+      "Practical gear and considered objects for desert weekends, long roads, and the rooms you come home to.",
+    ctaText: "Shop the collection",
     ctaLink: "/shop",
-    secondaryCtaText: "Today's Deals",
-    secondaryCtaLink: "/shop?sale=true",
+    secondaryCtaText: "The Peaks Edit",
+    secondaryCtaLink: "/shop?collection=peaks-edit",
   },
 ];
 
@@ -22,122 +22,242 @@ export const features: Feature[] = [
   {
     id: "1",
     icon: "truck",
-    title: "Fast Shipping",
-    description: "Free shipping on orders over $75. Delivered in 3–5 business days.",
+    title: "Free shipping over $75",
+    description: "Standard delivery across the contiguous United States in 3–5 business days.",
   },
   {
     id: "2",
     icon: "shield",
-    title: "Secure Checkout",
-    description: "Your payment information is protected with industry-standard encryption.",
+    title: "Secure checkout",
+    description: "Encrypted payment on a demo storefront built for browsing and testing.",
   },
   {
     id: "3",
     icon: "rotate",
-    title: "Easy Returns",
-    description: "Hassle-free 30-day returns on most items. We make it simple.",
+    title: "30-day returns",
+    description: "Unused items can be returned within 30 days of delivery.",
   },
   {
     id: "4",
     icon: "headphones",
-    title: "Customer Support",
-    description: "Our friendly team is available Mon–Fri to help with orders and questions.",
-  },
-  {
-    id: "5",
-    icon: "star",
-    title: "Trusted Quality",
-    description: "Every product is carefully selected for quality, value, and reliability.",
+    title: "Direct support",
+    description: "Questions about an order? Reach us by email and we will respond promptly.",
   },
 ];
 
 export const dealsEndTime = new Date(Date.now() + 1000 * 60 * 60 * 18).toISOString();
 
+export const brandIntro = {
+  eyebrow: "Peaks Ventures",
+  title: "Modern desert adventure.",
+  description:
+    "We gather trail-ready gear, travel bags, camp tools, and quiet home objects that earn their place. The through-line is simple: well-made, useful, and suited to warm light and open ground.",
+};
+
+export const lifestyleCollections = [
+  {
+    slug: "outdoor-trail",
+    name: "Outdoor + Trail",
+    description: "Packs, hydration, and tools for ridgelines and wash crossings.",
+    image: "/categories/outdoor-trail.jpg",
+    featured: true,
+  },
+  {
+    slug: "travel-road",
+    name: "Travel + Road",
+    description: "Duffels and organizers for overnight drives and longer miles.",
+    image: "/categories/travel-road.jpg",
+    featured: true,
+  },
+  {
+    slug: "camp-outdoor-living",
+    name: "Camp + Outdoor Living",
+    description: "Light, cookware, and leisure for evenings outside.",
+    image: "/categories/camp-outdoor-living.jpg",
+    featured: true,
+  },
+  {
+    slug: "everyday-carry",
+    name: "Everyday",
+    description: "Compact carry for the commute and the trailhead.",
+    image: "/categories/everyday-carry.jpg",
+    featured: false,
+  },
+  {
+    slug: "home",
+    name: "Home",
+    description: "Warm interiors with stone, linen, and quiet light.",
+    image: "/categories/home.jpg",
+    featured: false,
+  },
+  {
+    slug: "kitchen-dining",
+    name: "Kitchen",
+    description: "Coffee, cookware, and tableware for camp and home.",
+    image: "/categories/kitchen-dining.jpg",
+    featured: false,
+  },
+];
+
 export const homepageDealsSlugs = [
-  "wireless-earbuds",
-  "electric-kettle",
-  "air-fryer",
-  "dog-bed",
-  "bath-towel-set",
+  "ridge-canvas-daypack",
+  "camp-lantern",
+  "weekender-duffel",
+  "insulated-trail-bottle",
+  "knit-throw",
   "sunglasses-classic",
 ] as const;
 
 export const homepageBestsellerSlugs = [
-  "wireless-earbuds",
-  "bluetooth-speaker",
-  "bath-towel-set",
+  "ridge-canvas-daypack",
+  "weekender-duffel",
+  "camp-lantern",
   "yoga-mat",
-  "kids-learning-tablet",
-  "coffee-grinder",
-  "dog-bed",
-  "electric-kettle",
+  "leather-wallet",
+  "ceramic-camp-mug",
+  "bluetooth-speaker",
+  "canyon-hiking-boots",
 ] as const;
 
 export const homepageFeaturedSlugs = [
-  "wireless-earbuds",
-  "electric-kettle",
-  "bath-towel-set",
-  "kids-learning-tablet",
-  "standing-desk-lamp",
-  "air-fryer",
-  "yoga-mat",
-  "dog-bed",
-  "coffee-grinder",
-  "bluetooth-speaker",
+  "ridge-canvas-daypack",
+  "weekender-duffel",
+  "camp-lantern",
+  "field-cookware-set",
+  "leather-holdall",
+  "insulated-trail-bottle",
+  "knit-throw",
+  "canvas-overshirt",
+  "compact-power-bank",
+  "pour-over-coffee-set",
 ] as const;
 
 export const homepageNewArrivalSlugs = [
-  "stem-robot-kit",
-  "vitamin-c-serum-set",
-  "baby-monitor",
-  "foam-roller",
+  "packable-hammock",
+  "field-watch",
+  "stoneware-vase",
+  "overland-travel-pack",
+  "linen-bedding-set",
+  "portable-radio",
+] as const;
+
+export const homepagePeaksEditSlugs = [
+  "ridge-canvas-daypack",
+  "leather-holdall",
+  "camp-lantern",
+  "field-watch",
+  "ceramic-table-lamp",
+  "pour-over-coffee-set",
+] as const;
+
+export const homepageOutdoorSlugs = [
+  "ridge-canvas-daypack",
+  "canyon-hiking-boots",
+  "insulated-trail-bottle",
+  "collapsible-trekking-poles",
+  "field-binoculars",
+  "packable-rain-jacket",
+] as const;
+
+export const homepageTravelSlugs = [
+  "weekender-duffel",
+  "leather-holdall",
+  "canvas-messenger",
+  "travel-document-folio",
+  "padded-laptop-sleeve",
+  "leather-luggage-tag",
+] as const;
+
+export const homepageCampSlugs = [
+  "two-person-shelter",
+  "camp-lantern",
+  "field-cookware-set",
+  "open-air-picnic-blanket",
+] as const;
+
+export const homepageEverydaySlugs = [
+  "leather-wallet",
+  "key-organizer",
+  "city-sling",
+  "compact-daypack",
+  "phone-pouch",
+  "field-watch",
 ] as const;
 
 export const promotionalBanner: PromoBanner = {
   id: "1",
-  title: "Upgrade Your Everyday Living",
+  title: "Gear for the way out.",
   description:
-    "Discover premium products for every room in your home, from smart electronics to comfortable essentials, all in one place.",
-  buttonText: "Shop Deals",
-  buttonLink: "/shop?sale=true",
-  image: "/banners/featured.jpg",
+    "Trail packs, camp light, travel bags, and objects for the house you return to — selected for use, not display.",
+  buttonText: "Shop new arrivals",
+  buttonLink: "/new-arrivals",
+  image: "/banners/promo.jpg",
 };
 
 export const aboutSection = {
-  title: "Shopping Made Easy.",
+  eyebrow: "Approach",
+  title: "Useful things, chosen with care.",
   description:
-    "AAM Partners LLC brings together quality products across multiple categories, helping families find everything they need in one trusted online marketplace. We focus on affordability, reliability, and a smooth shopping experience from browsing to checkout.",
+    "Peaks Ventures favors products that hold up to heat, dust, and daily use. We look for clear construction, honest materials, and a quiet design language that fits desert light as easily as a city apartment.",
   checklist: [
-    "Wide selection across 12+ categories",
-    "Competitive prices on everyday essentials",
-    "Fast, reliable shipping nationwide",
-    "Dedicated customer support team",
+    "Trail, travel, camp, and home in one assortment",
+    "Practical specifications over novelty",
+    "Warm materials: canvas, leather, stone, linen, steel",
+    "Straightforward shipping and returns",
   ],
-  buttonText: "Learn More About Us",
+  buttonText: "Read our approach",
   buttonLink: "/about",
-  image: "/banners/about.jpg",
+  image: "/banners/philosophy.jpg",
 };
 
 export const featuredCollection = {
-  title: "Featured Products",
-  description:
-    "Hand-picked favorites across electronics, home, beauty, and more — everything you need in one marketplace.",
+  title: "Featured collection",
+  description: "A first look at the pieces we reach for on weekends and workdays alike.",
   bannerImage: "/banners/featured.jpg",
-  categorySlug: "electronics",
+  categorySlug: "outdoor-trail",
+};
+
+export const editorialAdventure = {
+  eyebrow: "Built for the weekend",
+  title: "Roads worth taking.",
+  description:
+    "Leave before the heat. Carry what you need. Keep the rest of the kit simple enough to throw in the back seat.",
+  ctaText: "Shop travel + road",
+  ctaLink: "/categories/travel-road",
+  image: "/banners/editorial-adventure.jpg",
+};
+
+export const peaksEdit = {
+  eyebrow: "The Peaks Edit",
+  title: "Six pieces that travel well.",
+  description:
+    "A cross-category selection — pack, bag, light, timepiece, lamp, and coffee — assembled as a working kit rather than a themed display.",
+  ctaText: "Shop the edit",
+  ctaLink: "/shop?collection=peaks-edit",
+};
+
+export const secondaryCampaign = {
+  eyebrow: "Desert light",
+  title: "Made for open air.",
+  description:
+    "Warm stone, long shadows, and gear that does not compete with the landscape. Shop camp living for evenings that stay outside.",
+  ctaText: "Shop camp + outdoor living",
+  ctaLink: "/categories/camp-outdoor-living",
+  image: "/banners/secondary-campaign.jpg",
 };
 
 export const bestSellerTabs = [
   { label: "All", slug: "all" },
-  { label: "Electronics", slug: "electronics" },
-  { label: "Home & Kitchen", slug: "home-kitchen" },
-  { label: "Beauty", slug: "beauty" },
-  { label: "Sports", slug: "sports-outdoors" },
+  { label: "Outdoor", slug: "outdoor-trail" },
+  { label: "Travel", slug: "travel-road" },
+  { label: "Home", slug: "home" },
+  { label: "Kitchen", slug: "kitchen-dining" },
 ];
 
 export const newsletter = {
-  title: "Get Exclusive Deals Before Everyone Else",
-  description: "Subscribe for discounts, new arrivals, and weekly offers.",
-  placeholder: "Enter your email address",
+  title: "Notes from the wash.",
+  description: "New arrivals, seasonal edits, and practical gear — sent occasionally.",
+  placeholder: "Email address",
   buttonText: "Subscribe",
 };
 

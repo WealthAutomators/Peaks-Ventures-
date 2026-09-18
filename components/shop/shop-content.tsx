@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { products as allProducts } from "@/data/products";
-import { sortOptions } from "@/data/homepage";
+import { homepagePeaksEditSlugs, sortOptions } from "@/data/homepage";
 import { Product } from "@/types";
 import { getEffectivePrice } from "@/data/products";
 import { Container } from "@/components/ui/container";
@@ -36,12 +36,13 @@ export function ShopContent() {
   const initialSearch = searchParams.get("search") || "";
   const initialCategory = searchParams.get("category") || "";
   const initialSale = searchParams.get("sale") === "true";
+  const collection = searchParams.get("collection");
 
   const [search, setSearch] = useState(initialSearch);
   const [selectedCategories, setSelectedCategories] = useState<string[]>(
     initialCategory ? [initialCategory] : []
   );
-  const [priceRange, setPriceRange] = useState<[number, number]>([0, 150]);
+  const [priceRange, setPriceRange] = useState<[number, number]>([0, 250]);
   const [inStockOnly, setInStockOnly] = useState(false);
   const [saleOnly, setSaleOnly] = useState(initialSale);
   const [sort, setSort] = useState("featured");
@@ -78,8 +79,13 @@ export function ShopContent() {
       result = result.filter((p) => p.salePrice);
     }
 
+    if (collection === "peaks-edit") {
+      const edit = new Set(homepagePeaksEditSlugs);
+      result = result.filter((p) => edit.has(p.slug as (typeof homepagePeaksEditSlugs)[number]));
+    }
+
     return sortProducts(result, sort);
-  }, [search, selectedCategories, priceRange, inStockOnly, saleOnly, sort]);
+  }, [search, selectedCategories, priceRange, inStockOnly, saleOnly, sort, collection]);
 
   const totalPages = Math.ceil(filteredProducts.length / ITEMS_PER_PAGE);
   const paginatedProducts = filteredProducts.slice((page - 1) * ITEMS_PER_PAGE, page * ITEMS_PER_PAGE);
@@ -110,7 +116,9 @@ export function ShopContent() {
   return (
     <Container className="py-8 md:py-12">
       <div className="mb-8">
-        <h1 className="text-3xl font-semibold tracking-tight">Shop</h1>
+        <h1 className="font-display text-3xl font-bold tracking-tight">
+          {collection === "peaks-edit" ? "The Peaks Edit" : "Shop"}
+        </h1>
         <p className="mt-2 text-muted-foreground">{filteredProducts.length} products</p>
       </div>
 
@@ -166,7 +174,7 @@ export function ShopContent() {
                 onClick={() => {
                   setSearch("");
                   setSelectedCategories([]);
-                  setPriceRange([0, 150]);
+                  setPriceRange([0, 250]);
                   setInStockOnly(false);
                   setSaleOnly(false);
                   setPage(1);

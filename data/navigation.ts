@@ -2,38 +2,52 @@ import { NavLink } from "@/types";
 import { categories } from "./categories";
 
 export const navigationLinks: NavLink[] = [
-  { label: "Home", href: "/" },
   { label: "Shop", href: "/shop" },
   {
-    label: "Categories",
+    label: "Outdoor",
+    href: "/categories/outdoor-trail",
+    children: [
+      { label: "Outdoor + Trail", href: "/categories/outdoor-trail" },
+      { label: "Camp + Outdoor Living", href: "/categories/camp-outdoor-living" },
+      { label: "Travel + Road", href: "/categories/travel-road" },
+    ],
+  },
+  { label: "Travel", href: "/categories/travel-road" },
+  { label: "Everyday", href: "/categories/everyday-carry" },
+  {
+    label: "Collections",
     href: "/categories",
     children: categories.map((c) => ({
       label: c.name,
       href: `/categories/${c.slug}`,
     })),
   },
-  { label: "New Arrivals", href: "/new-arrivals" },
-  { label: "Best Sellers", href: "/best-sellers" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
 ];
 
 export const footerLinks = {
-  company: [
-    { label: "About Us", href: "/about" },
-    { label: "Contact Us", href: "/contact" },
-    { label: "Careers", href: "/contact" },
-    { label: "FAQs", href: "/faq" },
+  shop: [
+    { label: "Shop All", href: "/shop" },
+    { label: "New Arrivals", href: "/new-arrivals" },
+    { label: "Best Sellers", href: "/best-sellers" },
+    { label: "The Peaks Edit", href: "/shop?collection=peaks-edit" },
   ],
+  categories: categories.map((c) => ({
+    label: c.name,
+    href: `/categories/${c.slug}`,
+  })),
   customerCare: [
-    { label: "Track Order", href: "/track-order" },
+    { label: "FAQ", href: "/faq" },
+    { label: "Shipping", href: "/shipping" },
     { label: "Returns", href: "/returns" },
-    { label: "Shipping Policy", href: "/shipping" },
-    { label: "Support", href: "/contact" },
+    { label: "Track Order", href: "/track-order" },
+  ],
+  company: [
+    { label: "About", href: "/about" },
+    { label: "Contact", href: "/contact" },
   ],
   legal: [
-    { label: "Privacy Policy", href: "/privacy" },
-    { label: "Terms & Conditions", href: "/terms" },
+    { label: "Privacy", href: "/privacy" },
+    { label: "Terms", href: "/terms" },
     { label: "Refund Policy", href: "/refund" },
   ],
 };

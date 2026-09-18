@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getProductBySlug } from "@/data/products";
 import { ProductDetail } from "@/components/product/product-detail";
+import { company } from "@/data/company";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
@@ -18,6 +19,11 @@ export async function generateMetadata({ params }: ProductPageProps) {
   return {
     title: product.name,
     description: product.description,
+    openGraph: {
+      title: product.name,
+      description: product.description,
+      images: product.images[0] ? [{ url: product.images[0], alt: product.name }] : undefined,
+    },
   };
 }
 
@@ -25,5 +31,31 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
   const product = getProductBySlug(slug);
   if (!product) notFound();
-  return <ProductDetail product={product} />;
+
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.description,
+    sku: product.sku,
+    image: product.images,
+    brand: { "@type": "Brand", name: company.name },
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "USD",
+      price: String(product.salePrice ?? product.price),
+      availability:
+        product.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+    },
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
+      <ProductDetail product={product} />
+    </>
+  );
 }

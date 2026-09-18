@@ -4,21 +4,25 @@ import { homepageNewArrivalSlugs } from "@/data/homepage";
 import { getProductsBySlugs } from "@/data/products";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { Carousel } from "@/components/ui/carousel";
 import { ProductCard } from "@/components/product/product-card";
 
 export function NewArrivals() {
   const products = getProductsBySlugs(homepageNewArrivalSlugs);
 
   return (
-    <section className="py-12 md:py-16">
+    <section className="py-16 md:py-20">
       <Container>
-        <SectionHeading title="New Arrivals" viewMoreLink="/new-arrivals" />
-        <Carousel slidesToShow={4} className="px-8">
+        <SectionHeading
+          eyebrow="Just in"
+          title="New arrivals"
+          subtitle="Recent additions to the assortment — packs, lighting, and objects for the house."
+          viewMoreLink="/new-arrivals"
+        />
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6 lg:gap-5">
           {products.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
-        </Carousel>
+        </div>
       </Container>
     </section>
   );
