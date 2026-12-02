@@ -34,7 +34,7 @@ export default function AboutPage() {
             </p>
             <p className="mt-4">
               We look for clear construction and honest materials — canvas, leather, stone, linen, steel —
-              and we skip novelty for its own sake. The store is based in Vail, Arizona.
+              and we skip novelty for its own sake.
             </p>
           </PageSection>
         </div>
